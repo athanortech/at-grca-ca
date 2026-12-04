@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       etiqueta:
-        description: Etiqueta de la imagen del frontend (por ejemplo v4.3.4-at.1)
+        description: Etiqueta de la imagen del frontend (por ejemplo v4.3.5-at.1)
         required: true
 
 permissions:

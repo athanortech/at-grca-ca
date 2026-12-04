@@ -4,6 +4,8 @@ Este repositorio es una copia de [CISO Assistant Community](https://github.com/i
 
 **No es el producto oficial de intuitem.** «CISO Assistant» e «intuitem» son marcas de sus dueños.
 
+**Base:** CISO Assistant Community **v4.3.5** (`bc61ac5c4808f07c8040808719590d3016271f44`). La próxima etiqueta de la imagen del frontend será **v4.3.5-at.1**.
+
 ## Qué cambia Athanor Tech
 
 Solo la apariencia del frontend. El backend se usa sin cambios, con la imagen oficial de intuitem. No se usa ni se modifica nada de la carpeta `enterprise/`, que tiene otra licencia.
