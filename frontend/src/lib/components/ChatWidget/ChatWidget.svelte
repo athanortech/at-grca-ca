@@ -240,7 +240,7 @@
 						<button
 							onclick={() => handleCopy(message.content, message.id)}
 							class="ml-1 text-gray-300 opacity-0 transition-opacity hover:text-surface-600-400 group-hover:opacity-100"
-							title="Copy"
+							title={m.chatCopy()}
 						>
 							<i
 								class="fa-solid {copiedId === message.id
@@ -285,7 +285,7 @@
 				<button
 					onclick={() => handleCopy(message.content, message.id)}
 					class="ml-1 text-gray-300 opacity-0 transition-opacity hover:text-surface-600-400 group-hover:opacity-100"
-					title="Copy"
+					title={m.chatCopy()}
 				>
 					<i
 						class="fa-solid {copiedId === message.id
@@ -660,7 +660,7 @@
 					class="flex {compact
 						? 'h-10 w-10'
 						: 'h-11 w-11'} shrink-0 items-center justify-center rounded-xl bg-red-500 dark:bg-red-600 text-white transition-colors hover:bg-red-600"
-					aria-label="Stop"
+					aria-label={m.chatStop()}
 				>
 					<i class="fa-solid fa-stop text-sm"></i>
 				</button>
@@ -690,7 +690,7 @@
 		class="fixed bottom-6 right-6 z-950 flex h-14 w-14 items-center justify-center rounded-full
 			bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-lg
 			transition-transform hover:scale-110 active:scale-95"
-		aria-label="Open chat assistant"
+		aria-label={m.chatOpen()}
 		title="AT-GRCA"
 	>
 		<i class="fa-solid fa-comments text-lg"></i>
@@ -730,7 +730,7 @@
 					onclick={startNewSession}
 					class="flex h-8 w-8 items-center justify-center rounded-lg text-white/80
 						transition-colors hover:bg-white/20 hover:text-white"
-					aria-label="New conversation"
+					aria-label={m.chatNewConversation()}
 				>
 					<i class="fa-solid fa-plus text-sm"></i>
 				</button>
@@ -738,7 +738,7 @@
 					onclick={expandChat}
 					class="flex h-8 w-8 items-center justify-center rounded-lg text-white/80
 						transition-colors hover:bg-white/20 hover:text-white"
-					aria-label="Expand chat"
+					aria-label={m.chatExpand()}
 				>
 					<i class="fa-solid fa-expand text-sm"></i>
 				</button>
@@ -746,7 +746,7 @@
 					onclick={closeChat}
 					class="flex h-8 w-8 items-center justify-center rounded-lg text-white/80
 						transition-colors hover:bg-white/20 hover:text-white"
-					aria-label="Close chat"
+					aria-label={m.chatClose()}
 				>
 					<i class="fa-solid fa-xmark text-sm"></i>
 				</button>
@@ -805,7 +805,7 @@
 		<div
 			role="dialog"
 			aria-modal="true"
-			aria-label="AT-GRCA Chat"
+			aria-label={m.chatDialogLabel()}
 			class="flex h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl bg-surface-50-950 shadow-2xl"
 			onclick={(e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
@@ -823,7 +823,7 @@
 						}}
 						class="flex h-7 w-7 items-center justify-center rounded-lg text-surface-500
 							transition-colors hover:bg-surface-200-800 hover:text-surface-600-400"
-						title="New conversation"
+						title={m.chatNewConversation()}
 					>
 						<i class="fa-solid fa-plus text-xs"></i>
 					</button>
@@ -850,7 +850,7 @@
 									<span class="text-sm text-surface-700-300 truncate">{session.title}</span>
 									<span class="text-[10px] text-surface-500">
 										{formatDate(new Date(session.created_at), false, getLocale())} · {session.message_count}
-										msg
+										{m.chatMessagesShort()}
 									</span>
 								</button>
 								<button
@@ -858,7 +858,7 @@
 									class="shrink-0 mr-2 flex h-6 w-6 items-center justify-center rounded text-gray-300
 										opacity-0 transition-opacity hover:bg-red-50 hover:text-red-500
 										group-hover/session:opacity-100"
-									title="Delete"
+									title={m.chatDelete()}
 								>
 									<i class="fa-solid fa-trash text-[10px]"></i>
 								</button>
@@ -888,7 +888,7 @@
 							onclick={collapseChat}
 							class="flex h-9 w-9 items-center justify-center rounded-lg text-white/80
 							transition-colors hover:bg-white/20 hover:text-white"
-							aria-label="Collapse chat"
+							aria-label={m.chatCollapse()}
 						>
 							<i class="fa-solid fa-compress text-sm"></i>
 						</button>
@@ -896,7 +896,7 @@
 							onclick={closeChat}
 							class="flex h-9 w-9 items-center justify-center rounded-lg text-white/80
 							transition-colors hover:bg-white/20 hover:text-white"
-							aria-label="Close chat"
+							aria-label={m.chatClose()}
 						>
 							<i class="fa-solid fa-xmark text-sm"></i>
 						</button>
