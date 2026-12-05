@@ -39,14 +39,16 @@ function loadPersistedState(): PersistedState | null {
 		const data = JSON.parse(raw);
 		// Restore Date objects and Sets from serialized form
 		if (Array.isArray(data.messages)) {
-			data.messages = data.messages.map((m: ChatMessage) => ({
-				...m,
-				timestamp: new Date(m.timestamp),
-				...(m.pendingAction && {
+			data.messages = data.messages.map((msg: ChatMessage) => ({
+				...msg,
+				timestamp: new Date(msg.timestamp),
+				// The greeting is UI copy, not conversation history.
+				...(msg.id === 'welcome' ? { content: m.chatWelcomeMessage() } : {}),
+				...(msg.pendingAction && {
 					pendingAction: {
-						...m.pendingAction,
-						selectedIndices: m.pendingAction.selectedIndices
-							? new Set(m.pendingAction.selectedIndices as unknown as number[])
+						...msg.pendingAction,
+						selectedIndices: msg.pendingAction.selectedIndices
+							? new Set(msg.pendingAction.selectedIndices as unknown as number[])
 							: undefined
 					}
 				})
@@ -490,7 +492,7 @@ async function streamResponse(userMessage: string, documentIds: string[] = []) {
 			if (sessionId === sid) {
 				const lastMsg = messages[messages.length - 1];
 				if (lastMsg?.role === 'assistant' && lastMsg.content) {
-					lastMsg.content += '\n\n*— stopped*';
+					lastMsg.content += `\n\n*${m.chatStopped()}*`;
 					messages = [...messages];
 				}
 			}
@@ -501,14 +503,11 @@ async function streamResponse(userMessage: string, documentIds: string[] = []) {
 		const errMsg = error instanceof Error ? error.message : '';
 		let userMessage: string;
 		if (errMsg === 'rate_limited') {
-			userMessage =
-				'Chat is temporarily rate-limited. Please wait a moment before sending another message.';
+			userMessage = m.chatRateLimited();
 		} else if (errMsg === 'Stream timeout') {
-			userMessage =
-				'The response took too long. The LLM service may be overloaded. Your message was not lost — try again.';
+			userMessage = m.chatStreamTimeout();
 		} else {
-			userMessage =
-				'Sorry, I could not connect to the chat service. Please check that the LLM service is configured and running.';
+			userMessage = m.chatConnectionError();
 		}
 		messages.push({
 			id: generateId(),
@@ -650,7 +649,7 @@ export async function confirmAction(messageId: string) {
 				messages.push({
 					id: generateId(),
 					role: 'assistant',
-					content: data.message ?? 'Import completed.',
+					content: data.message ?? m.chatImported(),
 					timestamp: new Date()
 				});
 				messages = [...messages];
@@ -659,12 +658,12 @@ export async function confirmAction(messageId: string) {
 			} else {
 				const err = await res.json().catch(() => ({ detail: res.statusText }));
 				action.results = [
-					{ name: action.displayName, error: err.detail || err.error || 'Import failed' }
+					{ name: action.displayName, error: err.detail || err.error || m.chatImportFailed() }
 				];
 				action.status = 'error';
 			}
 		} catch {
-			action.results = [{ name: action.displayName, error: 'Network error' }];
+			action.results = [{ name: action.displayName, error: m.chatNetworkError() }];
 			action.status = 'error';
 		}
 		messages = [...messages];
@@ -705,7 +704,11 @@ export async function confirmAction(messageId: string) {
 				messages.push({
 					id: generateId(),
 					role: 'assistant',
-					content: `Attached ${selectedItems.length} ${action.displayName}: ${names}.`,
+					content: m.chatAttachedSummary({
+						count: selectedItems.length,
+						label: action.displayName,
+						items: names
+					}),
 					timestamp: new Date()
 				});
 				messages = [...messages];
@@ -715,14 +718,14 @@ export async function confirmAction(messageId: string) {
 				const err = await res.json().catch(() => ({ detail: res.statusText }));
 				action.results = selectedItems.map((i) => ({
 					name: i.name,
-					error: err.detail || err.error || 'Attachment failed'
+					error: err.detail || err.error || m.chatAttachmentFailed()
 				}));
 				action.status = 'error';
 			}
 		} catch {
 			action.results = selectedItems.map((i) => ({
 				name: i.name,
-				error: 'Network error'
+				error: m.chatNetworkError()
 			}));
 			action.status = 'error';
 		}
@@ -747,11 +750,11 @@ export async function confirmAction(messageId: string) {
 					const err = await res.json().catch(() => ({ detail: res.statusText }));
 					action.results!.push({
 						name: item.name,
-						error: err.detail || err.error || 'Creation failed'
+						error: err.detail || err.error || m.chatCreationFailed()
 					});
 				}
 			} catch {
-				action.results!.push({ name: item.name, error: 'Network error' });
+				action.results!.push({ name: item.name, error: m.chatNetworkError() });
 			}
 			messages = [...messages];
 		}
@@ -762,11 +765,18 @@ export async function confirmAction(messageId: string) {
 		// Record the outcome so the chat history knows what was created
 		if (allOk) {
 			const names = action.results!.map((r) => r.name).join(', ');
-			const folderInfo = action.folderName ? ` in domain "${action.folderName}"` : '';
+			const folderInfo = action.folderName
+				? m.chatCreatedInDomain({ folder: action.folderName })
+				: '';
 			messages.push({
 				id: generateId(),
 				role: 'assistant',
-				content: `Created ${action.results!.length} ${action.displayName}${folderInfo}: ${names}.`,
+				content: m.chatCreatedSummary({
+					count: action.results!.length,
+					label: action.displayName,
+					folder: folderInfo,
+					items: names
+				}),
 				timestamp: new Date()
 			});
 		}

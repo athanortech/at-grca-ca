@@ -50,7 +50,7 @@
 				class="flex items-center [&_img]:h-8 [&_img]:w-auto"
 				aria-label={m.myQuestionnaires()}
 			>
-				<Logo />
+				<Logo variant="shell" compact />
 			</a>
 			<a
 				href="/auditee-dashboard"

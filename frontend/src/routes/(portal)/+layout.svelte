@@ -34,7 +34,7 @@
 	>
 		<div class="flex items-center gap-3">
 			<span class="flex items-center [&_img]:h-8 [&_img]:w-auto [&_p]:hidden">
-				<Logo />
+				<Logo variant="shell" compact />
 			</span>
 			<!-- Portal switcher -->
 			<div class="relative">

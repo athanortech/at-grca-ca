@@ -4,6 +4,6 @@
 
 <header>
 	<a href="/analytics" class="flex flex-col space-x-4 border-b pb-3 items-center justify-center">
-		<Logo />
+		<Logo variant="shell" />
 	</a>
 </header>
