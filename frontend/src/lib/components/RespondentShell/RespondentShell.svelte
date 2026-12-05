@@ -47,7 +47,7 @@
 		<div class="flex items-center gap-6">
 			<a
 				href="/auditee-dashboard"
-				class="flex items-center [&_img]:h-4 [&_img]:w-auto"
+				class="flex items-center [&_img]:h-8 [&_img]:w-auto"
 				aria-label={m.myQuestionnaires()}
 			>
 				<Logo variant="shell" compact />

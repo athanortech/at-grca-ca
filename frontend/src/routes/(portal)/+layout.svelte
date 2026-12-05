@@ -33,7 +33,7 @@
 		class="sticky top-0 z-50 flex items-center justify-between border-b border-surface-200-800 bg-surface-50-950/80 px-6 py-3 backdrop-blur"
 	>
 		<div class="flex items-center gap-3">
-			<span class="flex items-center [&_img]:h-4 [&_img]:w-auto [&_p]:hidden">
+			<span class="flex items-center [&_img]:h-8 [&_img]:w-auto [&_p]:hidden">
 				<Logo variant="shell" compact />
 			</span>
 			<!-- Portal switcher -->
