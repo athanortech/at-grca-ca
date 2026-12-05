@@ -21,16 +21,16 @@
 {#if variant === 'shell'}
 	<img
 		class="c dark:hidden {compact
-			? 'h-8 w-auto'
-			: 'mx-auto h-auto max-h-52 w-auto max-w-full object-contain'}"
+			? 'h-4 w-auto'
+			: 'mx-auto h-auto max-h-[104px] w-auto max-w-full object-contain'}"
 		src={compact ? logoMark : logoShell}
 		alt="AT-GRCA"
 		data-testid="logo-image"
 	/>
 	<img
 		class="c hidden dark:block {compact
-			? 'h-8 w-auto'
-			: 'mx-auto h-auto max-h-52 w-auto max-w-full object-contain'}"
+			? 'h-4 w-auto'
+			: 'mx-auto h-auto max-h-[104px] w-auto max-w-full object-contain'}"
 		src={compact ? logoMark : logoShellOscuro}
 		alt="AT-GRCA"
 	/>
