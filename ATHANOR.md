@@ -21,6 +21,7 @@ Solo la apariencia del frontend. El backend se usa sin cambios, con la imagen of
 | `frontend/src/routes/(authentication)/login/+page.svelte` | Pie del ingreso (at.4): «AT-GRCA usa CISO Assistant Community, de intuitem, con licencia AGPL-3.0» y enlace al código fuente de este repositorio. |
 | `frontend/src/lib/components/SideBar/SideBarFooter.svelte` | «Acerca de AT-GRCA» muestra producto, base (CISO Assistant Community, AGPL-3.0) y enlace al código fuente (at.4). |
 | `frontend/src/routes/(app)/(internal)/libraries/+page.svelte` | Catálogo → Bibliotecas abre filtrada en español y ordenada con las cargadas primero (`-is_loaded,urn`): así salen primero las de AT-GRCA y después las traducidas; quitando el filtro se ven todas (at.5 y at.6). |
+| `frontend/src/routes/(app)/(internal)/presets/+page.svelte` | La pantalla Recorridos abre filtrada en Chile (región «cl») cuando hay recorridos chilenos, y muestra la bandera de Chile en el filtro; «Mostrar todo» sigue mostrando los demás (v4.3.5-at.4). |
 | `frontend/src/routes/(authentication)/first-connexion/+page.svelte` | Sin los puntos que se agregaban al saludo (at.4). |
 | `frontend/src/routes/(app)/+layout.svelte`, `(authentication)/login/+page.svelte`, `quantitative-risk-studies/[id=uuid]/executive-summary/+page.svelte` | El título de la pestaña dice «AT-GRCA» (at.3). |
 | `frontend/src/lib/components/ChatWidget/ChatWidget.svelte` | El asistente de IA se presenta como «AT-GRCA» (at.3). |
