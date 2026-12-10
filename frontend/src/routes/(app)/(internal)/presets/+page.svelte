@@ -22,7 +22,11 @@
 	const modalStore = getModalStore();
 
 	// --- Filter state ---
-	let activeFilter: string = $state('all');
+	// AT-GRCA: la pantalla abre con los recorridos de Chile (región «cl») cuando existen;
+	// el botón «Mostrar todo» sigue mostrando los demás.
+	let activeFilter: string = $state(
+		data.presets.some((p: any) => (p.profile?.region ?? []).includes('cl')) ? 'cl' : 'all'
+	);
 
 	// Collect all unique region tags across presets
 	const allRegions: string[] = $derived(
@@ -114,6 +118,7 @@
 	}
 
 	const REGION_FLAGS: Record<string, string> = {
+		cl: '\u{1F1E8}\u{1F1F1}', // AT-GRCA: bandera de Chile
 		fr: '\u{1F1EB}\u{1F1F7}',
 		eu: '\u{1F1EA}\u{1F1FA}',
 		be: '\u{1F1E7}\u{1F1EA}',
