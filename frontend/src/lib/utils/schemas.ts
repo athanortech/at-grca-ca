@@ -51,7 +51,8 @@ const CURRENCY_SYMBOLS = [
 	'NT$',
 	'฿',
 	'MYR',
-	'XPF'
+	'XPF',
+	'CLP'
 ] as const;
 
 // JSON schema

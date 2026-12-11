@@ -767,6 +767,7 @@
 					options={[
 						{ label: 'Euro (€)', value: '€' },
 						{ label: 'US Dollar ($)', value: '$' },
+						{ label: 'Peso chileno (CLP)', value: 'CLP' },
 						{ label: 'British Pound (£)', value: '£' },
 						{ label: 'Japanese Yen (¥)', value: '¥' },
 						{ label: 'Chinese Yuan (CN¥)', value: 'CN¥' },
