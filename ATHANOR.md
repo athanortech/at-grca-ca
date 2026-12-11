@@ -27,6 +27,7 @@ Solo la apariencia del frontend. El backend se usa sin cambios, con la imagen of
 | `frontend/src/lib/components/ChatWidget/ChatWidget.svelte` | El asistente de IA se presenta como «AT-GRCA» (at.3). |
 | `frontend/src/routes/(authentication)/login/FormCard.svelte` | El botón de ingreso con SSO es azul lleno, el más visible (at.3). |
 | `frontend/src/routes/(app)/(internal)/analytics/SummaryBriefing.svelte` | El resumen de inicio usa el color primario en vez de morados fijos (at.3). |
+| `frontend/src/lib/utils/schemas.ts`, `frontend/src/lib/components/Forms/ModelForm/GeneralSettingForm.svelte` | Agrega el peso chileno (`CLP`) a las monedas de la configuración financiera y de los costos de los controles (v4.3.5-at.5). El servidor ya lo acepta: guarda la moneda como texto y lo muestra como «CLP 1.500K». |
 | `.github/workflows/at-grca-frontend.yml` (nuevo) | Arma la imagen `ghcr.io/athanortech/at-grca-ca-frontend` para amd64 y arm64. |
 | `.github/workflows/at-grca-vista-previa.yml` (nuevo) | Levanta CISO Assistant con esa imagen dentro de GitHub y saca capturas para revisar cómo se ve. |
 | `ATHANOR.md` (este archivo) | Explicación de los cambios. |
