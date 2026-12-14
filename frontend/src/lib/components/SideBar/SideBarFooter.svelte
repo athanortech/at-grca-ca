@@ -31,7 +31,8 @@
 			body: JSON.stringify({
 				producto: 'AT-GRCA (Athanor Tech)',
 				basado_en: 'CISO Assistant Community, de intuitem (AGPL-3.0)',
-				codigo_fuente: 'https://github.com/athanortech/at-grca-ca',
+				codigo_fuente_pantalla: 'https://github.com/athanortech/at-grca-ca/releases',
+				codigo_fuente_servidor: 'https://github.com/intuitem/ciso-assistant-community (sin cambios)',
 				...res
 			})
 		};
@@ -147,6 +148,24 @@
 							class="unstyled cursor-pointer flex items-center gap-2 w-full px-4 py-2.5 text-left text-sm hover:bg-surface-200-800 disabled:text-surface-400-600 text-surface-950-50"
 							data-testid="docs-button"><i class="fa-solid fa-book mr-2"></i>{m.onlineDocs()}</a
 						>
+						<!-- AT-GRCA: acerca de, con el crédito a CISO Assistant y el enlace al código (AGPL-3.0), visible para todos los usuarios -->
+						<div
+							class="w-72 whitespace-normal px-4 py-2.5 text-xs text-surface-600-400 border-t border-surface-200-800"
+							data-testid="atgrca-about"
+						>
+							<p class="font-semibold text-surface-950-50 mb-1">
+								<i class="fa-solid fa-circle-info mr-2"></i>{m.atgrcaAboutTitle()}
+							</p>
+							<p>
+								{m.atgrcaPoweredBy()}
+								<a
+									href="https://github.com/athanortech/at-grca-ca/releases"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="underline hover:text-primary-600-400">{m.atgrcaSourceCode()}</a
+								>
+							</p>
+						</div>
 						<form action="/logout" method="POST" onsubmit={() => breadcrumbs.clear()}>
 							<button class="w-full" type="submit" data-testid="logout-button">
 								<span

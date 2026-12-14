@@ -962,6 +962,8 @@
 	"forComplianceRiskManagement": "",
 	"atgrcaPoweredBy": "AT-GRCA uses CISO Assistant Community, by intuitem, under the AGPL-3.0 license.",
 	"atgrcaSourceCode": "Source code",
+	"atgrcaTagline": "Athanor Tech · Technology, security and AI made in LATAM",
+	"atgrcaAboutTitle": "About AT-GRCA",
 	"complianceRiskManagement": "compliance & risk management",
 	"complianceRiskManagementDescription": "Manage risks, compliance and organization security.",
 	"complianceDescription": "Run audits, campaigns and audit-related analytics.",
