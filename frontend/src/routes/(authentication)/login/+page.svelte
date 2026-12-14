@@ -33,10 +33,16 @@
 			</div>
 		</div>
 	</div>
-	<!-- AT-GRCA: firma de Athanor Tech. El crédito a CISO Assistant y el enlace al código (AGPL-3.0) están en «Acerca de AT-GRCA», en el menú de usuario. -->
+	<!-- AT-GRCA: firma de Athanor Tech y enlace al código fuente (AGPL-3.0, sección 13). El crédito a CISO Assistant está en «Acerca de AT-GRCA», en el menú de usuario. -->
 	<p
 		class="lg:absolute bottom-3 inset-x-0 text-center text-xs text-surface-600-400 px-4 py-4 lg:py-0"
 	>
-		{m.atgrcaTagline()}
+		{m.atgrcaTagline()} ·
+		<a
+			href="https://github.com/athanortech/at-grca-ca/releases"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="underline hover:text-primary-600-400">{m.atgrcaSourceCode()}</a
+		>
 	</p>
 </main>
