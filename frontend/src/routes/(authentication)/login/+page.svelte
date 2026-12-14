@@ -39,7 +39,7 @@
 	>
 		{m.atgrcaPoweredBy()}
 		<a
-			href="https://github.com/athanortech/at-grca-ca"
+			href="https://github.com/athanortech/at-grca-ca/releases"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="underline hover:text-primary-600-400">{m.atgrcaSourceCode()}</a

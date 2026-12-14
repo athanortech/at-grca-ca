@@ -31,7 +31,8 @@
 			body: JSON.stringify({
 				producto: 'AT-GRCA (Athanor Tech)',
 				basado_en: 'CISO Assistant Community, de intuitem (AGPL-3.0)',
-				codigo_fuente: 'https://github.com/athanortech/at-grca-ca',
+				codigo_fuente_pantalla: 'https://github.com/athanortech/at-grca-ca/releases',
+				codigo_fuente_servidor: 'https://github.com/intuitem/ciso-assistant-community (sin cambios)',
 				...res
 			})
 		};
